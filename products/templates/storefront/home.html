@@ -1,0 +1,167 @@
+{% extends "storefront/base.html" %}
+{% load static %}
+
+{% block title %}37 Vibes — Technology, Simplified{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    {% if not query %}
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                THE 37 VIBES COLLECTION
+            </span>
+
+            <h1>Upgrade your<br>everyday.</h1>
+
+            <p>
+                Discover thoughtfully selected technology,
+                electronics and accessories for modern living.
+            </p>
+
+            <a href="#products" class="button">
+                Explore the collection →
+            </a>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <img src="{% static 'storefront/images/hero.jpg' %}"
+                 alt="Premium electronics collection"
+                 onerror="this.hidden=true">
+
+            <div class="hero-caption">
+                <span>TECHNOLOGY, SIMPLIFIED.</span>
+                <h2>Made for<br>modern life.</h2>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="store-benefits">
+
+        <div>
+            <strong>Curated technology</strong>
+            <p>Discover our selected collection.</p>
+        </div>
+
+        <div>
+            <strong>Secure shopping</strong>
+            <p>Protected customer accounts.</p>
+        </div>
+
+        <div>
+            <strong>Simple ordering</strong>
+            <p>Shop and track your orders.</p>
+        </div>
+
+    </section>
+
+    {% endif %}
+
+    <section class="products-section" id="products">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">SHOP THE COLLECTION</span>
+
+                {% if query %}
+                    <h2>Results for "{{ query }}"</h2>
+                {% else %}
+                    <h2>Find your next upgrade.</h2>
+                {% endif %}
+
+                <p>{{ products|length }} products found</p>
+            </div>
+
+            {% if query %}
+                <a href="{% url 'storefront-home' %}"
+                   class="text-link">
+                    Clear search
+                </a>
+            {% endif %}
+
+        </div>
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+            <article class="product-card">
+
+                <div class="product-image">
+
+                    <span class="image-placeholder">37 VIBES</span>
+
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}"
+                             alt="{{ product.name }}"
+                             loading="lazy"
+                             onerror="this.hidden=true">
+                    {% endif %}
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="category">
+                        {{ product.category.name }}
+                    </span>
+
+                    <h3>{{ product.name }}</h3>
+
+                    <p class="description">
+                        {{ product.description|truncatewords:14 }}
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <strong class="price">
+                            ${{ product.price }}
+                        </strong>
+
+                        {% if product.stock > 0 %}
+                            <span class="stock available">
+                                In stock
+                            </span>
+                        {% else %}
+                            <span class="stock unavailable">
+                                Out of stock
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+                <div class="empty-state">
+                    <h3>No products found.</h3>
+                    <p>Try another keyword or browse our collection.</p>
+
+                    <a class="button"
+                       href="{% url 'storefront-home' %}">
+                        View all products
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
