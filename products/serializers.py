@@ -1,45 +1,60 @@
 from rest_framework import serializers
 
 from products.models import Products, Category
-
+from products.inventory_service import InventoryService
 
 
 class CategorySerializer(serializers.ModelSerializer):
+
     class Meta:
         model = Category
-        fields = ('id', 'name', 'description', 'count_products')
-
-
-
-class ProductSerializer(serializers.ModelSerializer):
-    category_id = serializers.IntegerField()
-
-
-    class Meta:
-        model = Products
         fields = (
-            'id',
-            'category_id',
-            'name',
-            'description',
-            'price',
-            'stock',
-            'image',
+            "id",
+            "name",
+            "description",
+            "count_products",
         )
 
 
-    def validate(self, attrs):
-        if attrs['stock'] < 1:
-            raise serializers.ValidationError('Stock must be greater than 0')
+class ProductSerializer(serializers.ModelSerializer):
+
+    category_id = serializers.IntegerField()
+
+    class Meta:
+        model = Products
+
+        fields = (
+            "id",
+            "category_id",
+            "name",
+            "description",
+            "price",
+            "stock",
+            "image",
+        )
+
+    def validate_stock(self, value):
 
         try:
-            Category.objects.get(id=attrs['category_id'])
-        except Category.DoesNotExist:
-            raise serializers.ValidationError('Invalid category')
+            return InventoryService.validate_stock(value)
 
-        if attrs['price'] < 0:
-            raise serializers.ValidationError('Price must be greater than 0')
+        except ValueError as error:
+            raise serializers.ValidationError(str(error))
 
-        return attrs
+    def validate_category_id(self, value):
 
+        if not Category.objects.filter(id=value).exists():
+            raise serializers.ValidationError(
+                "Invalid category."
+            )
 
+        return value
+
+    def validate_price(self, value):
+
+        if value < 0:
+            raise serializers.ValidationError(
+                "Price cannot be negative."
+            )
+
+        return value
