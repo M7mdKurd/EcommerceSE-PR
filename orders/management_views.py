@@ -1,0 +1,56 @@
+from decimal import Decimal
+
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
+from django.db.models import Q
+from django.shortcuts import render
+
+from orders.models import Order
+
+
+@login_required
+def manage_orders(request):
+
+    if not request.user.is_staff:
+        raise PermissionDenied
+
+    selected_status = request.GET.get("status", "")
+    query = request.GET.get("q", "").strip()
+
+    orders = Order.objects.select_related(
+        "user"
+    ).prefetch_related(
+        "items__product"
+    ).order_by("-created_at", "-id")
+
+    if selected_status:
+        orders = orders.filter(
+            order_status=selected_status
+        )
+
+    if query:
+
+        search = Q(user__username__icontains=query)
+
+        if query.isascii() and query.isdecimal() and len(query) <= 18:
+            search |= Q(id=int(query))
+
+        orders = orders.filter(search)
+
+    for order in orders:
+
+        order.display_total = sum(
+            (item.item_total for item in order.items.all()),
+            Decimal("0.00"),
+        )
+
+    return render(
+        request,
+        "orders/management.html",
+        {
+            "orders": orders,
+            "statuses": Order.order_status_choices,
+            "selected_status": selected_status,
+            "query": query,
+        },
+    )

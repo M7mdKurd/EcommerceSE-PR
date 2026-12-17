@@ -28,9 +28,15 @@
                 <a href="{% url 'storefront-home' %}#products">Shop</a>
                 <a href="{% url 'storefront-orders' %}">Orders</a>
                 {% if user.is_staff %}
+
     <a href="{% url 'sales-dashboard' %}">
         Dashboard
     </a>
+
+    <a href="{% url 'manage-orders' %}">
+        Manage Orders
+    </a>
+
 {% endif %}
 
                 {% if user.is_authenticated %}

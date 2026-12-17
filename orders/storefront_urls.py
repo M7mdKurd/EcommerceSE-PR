@@ -3,6 +3,7 @@ from django.urls import path
 from orders import storefront_views
 from orders import dashboard_views
 from orders import checkout_views
+from orders import management_views
 
 
 urlpatterns = [
@@ -30,5 +31,10 @@ urlpatterns = [
         checkout_views.confirmation,
         name="storefront-confirmation",
     ),
+    path(
+    "management/orders/",
+    management_views.manage_orders,
+    name="manage-orders",
+),
 
 ]
