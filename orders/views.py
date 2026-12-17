@@ -1,3 +1,5 @@
+from django.core.exceptions import PermissionDenied
+
 from rest_framework import viewsets, mixins, status
 from rest_framework.authentication import TokenAuthentication
 from rest_framework.decorators import action
@@ -7,6 +9,7 @@ from rest_framework.response import Response
 from orders.models import Order
 from orders.serializers import OrderSerializer, CheckoutSerializer
 from orders.checkout_service import CheckoutService
+from orders.status_service import OrderStatusService
 
 
 class OrderViewSet(
@@ -50,30 +53,57 @@ class OrderViewSet(
             status=status.HTTP_201_CREATED,
         )
 
-    @action(detail=True, methods=["post"], url_path="cancel")
+    @action(
+        detail=True,
+        methods=["post"],
+        url_path="cancel",
+    )
     def cancel_order(self, request, pk=None):
 
         order = self.get_object()
 
-        if order.order_status == "cancelled":
-            return Response(
-                {"message": "Order already cancelled"},
-                status=status.HTTP_400_BAD_REQUEST,
+        try:
+            OrderStatusService.change_status(
+                request.user,
+                order.id,
+                "cancelled",
             )
 
-        if order.order_status in ["shipping", "delivered"]:
+        except ValueError as error:
             return Response(
-                {"message": "Order cannot be cancelled"},
+                {"error": str(error)},
                 status=status.HTTP_400_BAD_REQUEST,
             )
-
-        order.order_status = "cancelled"
-        order.save()
-
-        for item in order.items.all():
-            item.product.increase_stock(item.quantity)
 
         return Response(
-            {"message": "Order cancelled successfully"},
-            status=status.HTTP_200_OK,
+            {"message": "Order cancelled successfully."}
+        )
+
+    @action(
+        detail=True,
+        methods=["post"],
+        url_path="status",
+    )
+    def update_status(self, request, pk=None):
+
+        if not request.user.is_staff:
+            raise PermissionDenied
+
+        order = self.get_object()
+
+        try:
+            order = OrderStatusService.change_status(
+                request.user,
+                order.id,
+                request.data.get("status"),
+            )
+
+        except ValueError as error:
+            return Response(
+                {"error": str(error)},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        return Response(
+            OrderSerializer(order).data
         )

@@ -12,8 +12,9 @@ def order_history(request):
     orders = Order.objects.filter(
         user=request.user
     ).prefetch_related(
-        "items__product"
-    ).order_by("-created_at", "-id")
+    "items__product",
+    "notifications",
+).order_by("-created_at", "-id")
 
     for order in orders:
         order.display_total = sum(

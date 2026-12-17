@@ -16,6 +16,12 @@
 
     </div>
 
+    {% for message in messages %}
+    <div class="store-message {{ message.tags }}">
+        {{ message }}
+    </div>
+{% endfor %}
+
     <section class="dashboard-panel">
 
         <form method="get" class="management-filters">
@@ -123,6 +129,39 @@
                             <span class="order-status {{ order.order_status }}">
                                 {{ order.get_order_status_display }}
                             </span>
+                            {% if order.allowed_statuses %}
+
+    <form method="post"
+          class="status-update-form"
+          action="{% url 'update-order-status' order.id %}">
+
+        {% csrf_token %}
+
+        <select name="status" aria-label="New order status">
+
+            {% for value, label in order.allowed_statuses %}
+
+                <option value="{{ value }}">
+                    {{ label }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit" class="button">
+            Update
+        </button>
+
+    </form>
+
+{% else %}
+
+    <p class="management-date">
+        Final status
+    </p>
+
+{% endif %}
 
                         </td>
 

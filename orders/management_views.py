@@ -6,6 +6,11 @@ from django.db.models import Q
 from django.shortcuts import render
 
 from orders.models import Order
+from django.contrib import messages
+from django.shortcuts import redirect
+from django.views.decorators.http import require_POST
+
+from orders.status_service import OrderStatusService
 
 
 @login_required
@@ -38,6 +43,12 @@ def manage_orders(request):
         orders = orders.filter(search)
 
     for order in orders:
+                
+        order.allowed_statuses = (
+            OrderStatusService.allowed_statuses(
+                order.order_status
+            )
+        )
 
         order.display_total = sum(
             (item.item_total for item in order.items.all()),
@@ -54,3 +65,29 @@ def manage_orders(request):
             "query": query,
         },
     )
+
+@login_required
+@require_POST
+def update_order_status(request, order_id):
+
+    if not request.user.is_staff:
+        raise PermissionDenied
+
+    try:
+
+        OrderStatusService.change_status(
+            request.user,
+            order_id,
+            request.POST.get("status", ""),
+        )
+
+        messages.success(
+            request,
+            "Order status updated. Customer notified.",
+        )
+
+    except (ValueError, Order.DoesNotExist) as error:
+
+        messages.error(request, str(error))
+
+    return redirect("manage-orders")
