@@ -1,0 +1,197 @@
+{% extends "storefront/base.html" %}
+
+{% block title %}Inventory — 37 Vibes{% endblock %}
+
+{% block content %}
+
+<div class="container dashboard-page">
+
+    <div class="bag-heading">
+
+        <span class="eyebrow">37 VIBES MANAGEMENT</span>
+
+        <h1>Inventory management.</h1>
+
+        <p>Manage product availability and stock levels.</p>
+
+    </div>
+
+    {% for message in messages %}
+
+        <div class="store-message {{ message.tags }}">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+    <div class="dashboard-stats">
+
+        <div class="stat-card">
+
+            <span>Total products</span>
+            <h2>{{ total_products }}</h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>In stock</span>
+            <h2>{{ in_stock }}</h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>Out of stock</span>
+            <h2>{{ out_of_stock }}</h2>
+
+        </div>
+
+    </div>
+
+    <section class="dashboard-panel">
+
+        <form method="get" class="management-filters">
+
+            <input type="search"
+                   name="q"
+                   value="{{ query }}"
+                   placeholder="Search product or category"
+                   aria-label="Search inventory">
+
+            <button type="submit" class="button">
+                Search
+            </button>
+
+            <a class="text-link"
+               href="{% url 'manage-inventory' %}">
+                Reset
+            </a>
+
+        </form>
+
+        {% if products %}
+
+        <div class="dashboard-table-wrapper">
+
+            <table class="dashboard-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Availability</th>
+                        <th>Stock quantity</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for product in products %}
+
+                    <tr>
+
+                        <td>
+
+                            <div class="inventory-product">
+
+                                <div class="inventory-image">
+
+                                    {% if product.image %}
+
+                                        <img
+                                            src="{{ product.image.url }}"
+                                            alt="{{ product.name }}"
+                                            onerror="this.hidden=true">
+
+                                    {% endif %}
+
+                                </div>
+
+                                <strong>{{ product.name }}</strong>
+
+                            </div>
+
+                        </td>
+
+                        <td>{{ product.category.name }}</td>
+
+                        <td>
+                            ${{ product.price|floatformat:2 }}
+                        </td>
+
+                        <td>
+
+                            {% if not product.status %}
+
+                                <span class="stock unavailable">
+                                    Inactive
+                                </span>
+
+                            {% elif product.stock > 0 %}
+
+                                <span class="stock available">
+                                    In stock
+                                </span>
+
+                            {% else %}
+
+                                <span class="stock unavailable">
+                                    Out of stock
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <form method="post"
+                                  class="inventory-update"
+                                  action="{% url 'update-stock' product.id %}">
+
+                                {% csrf_token %}
+
+                                <input type="number"
+                                       name="stock"
+                                       value="{{ product.stock }}"
+                                       min="0"
+                                       max="2147483647"
+                                       required
+                                       aria-label="Stock quantity">
+
+                                <button type="submit"
+                                        class="button">
+                                    Update
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+            <div class="dashboard-empty">
+                No matching products found.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}
