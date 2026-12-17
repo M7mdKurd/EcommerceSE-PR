@@ -6,6 +6,8 @@ from django.views.decorators.http import require_POST
 from cart.models import Cart, CartItem
 from cart.services import CartService
 from products.models import Products
+from django.contrib.auth.views import redirect_to_login
+from django.urls import reverse
 
 
 @login_required(login_url="/account/login/")
@@ -29,6 +31,11 @@ def bag(request):
 @login_required(login_url="/account/login/")
 @require_POST
 def add_to_bag(request, product_id):
+
+    if not request.user.is_authenticated:
+        return redirect_to_login(
+            reverse("storefront-home")
+        )
     try:
         CartService.add_item(
             request.user,

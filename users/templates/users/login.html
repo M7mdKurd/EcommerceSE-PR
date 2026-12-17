@@ -1,0 +1,55 @@
+{% extends "storefront/base.html" %}
+
+{% block title %}Sign In — 37 Vibes{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+    <div class="auth-card">
+
+        <span class="eyebrow">YOUR ACCOUNT</span>
+
+        <h1>Welcome back.</h1>
+
+        <p>Sign in to your 37 Vibes account.</p>
+
+        {% for message in messages %}
+
+            <div class="store-message {{ message.tags }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+        <form method="post" class="auth-form">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <button class="button" type="submit">
+                Sign in
+            </button>
+
+        </form>
+
+        <div class="auth-bottom">
+
+            New to 37 Vibes?
+
+            <a href="{% url 'storefront-register' %}">
+                Create account
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

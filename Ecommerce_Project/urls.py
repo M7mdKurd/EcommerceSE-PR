@@ -13,6 +13,7 @@ urlpatterns = [
     path("api/", include("auth.urls")),
     path("", include("cart.storefront_urls")),
     path("", include("orders.storefront_urls")),
+    path("", include("users.storefront_urls")),
 ]
 
 urlpatterns += static(

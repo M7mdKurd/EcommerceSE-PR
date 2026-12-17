@@ -834,3 +834,118 @@ button {
         font-size: 14px;
     }
 }
+
+/* Customer authentication */
+
+.auth-page {
+    background: var(--background);
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 65px 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 490px;
+    padding: 42px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 12px 45px rgba(0, 0, 0, 0.04);
+}
+
+.auth-card h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: -1.8px;
+    margin: 12px 0;
+}
+
+.auth-card > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.auth-form p {
+    margin-bottom: 20px;
+}
+
+.auth-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.auth-form input:not([type="hidden"]) {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--background);
+    outline: none;
+}
+
+.auth-form input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.1);
+}
+
+.auth-form .button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.auth-form .helptext {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.auth-form ul {
+    padding-left: 18px;
+    font-size: 12px;
+}
+
+.auth-form .errorlist {
+    color: #b42318;
+    background: #fff0f0;
+    padding: 12px 24px;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+.auth-bottom {
+    border-top: 1px solid var(--border);
+    margin-top: 28px;
+    padding-top: 22px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.auth-bottom a {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.nav-logout {
+    background: transparent;
+    border: none;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+@media (max-width: 550px) {
+    .auth-card {
+        padding: 25px;
+    }
+
+    .auth-card h1 {
+        font-size: 30px;
+    }
+}

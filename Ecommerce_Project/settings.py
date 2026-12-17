@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     'orders.apps.OrderConfig',
     'rest_framework.authtoken',
     'django_filters',
+    'users.apps.EcommerceConfig',
 
 ]
 
@@ -157,3 +158,7 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+LOGIN_URL = "storefront-login"
+LOGIN_REDIRECT_URL = "storefront-home"
+LOGOUT_REDIRECT_URL = "storefront-home"
