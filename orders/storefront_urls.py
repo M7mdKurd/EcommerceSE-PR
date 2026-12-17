@@ -36,5 +36,10 @@ urlpatterns = [
     management_views.manage_orders,
     name="manage-orders",
 ),
+    path(
+        "management/orders/<int:order_id>/status/",
+        management_views.update_order_status,
+        name="update-order-status",
+    ),
 
 ]

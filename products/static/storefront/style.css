@@ -1250,3 +1250,39 @@ button {
         width: 100%;
     }
 }
+
+/* Order status controls */
+
+.status-update-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.status-update-form select {
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: white;
+    font: inherit;
+    font-size: 12px;
+}
+
+.status-update-form .button {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.order-notification {
+    background: #e8f0ff;
+    color: #0058b0;
+    padding: 14px 22px;
+    border-bottom: 1px solid #d8e5ff;
+    font-size: 13px;
+}
+
+.order-notification p {
+    font-size: 11px;
+    margin-top: 4px;
+}

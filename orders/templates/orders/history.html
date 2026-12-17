@@ -33,6 +33,20 @@
 
             </div>
 
+            {% for notification in order.notifications.all %}
+
+    <div class="order-notification">
+
+        <strong>{{ notification.message }}</strong>
+
+        <p>
+            {{ notification.created_at|date:"M j, Y — H:i" }}
+        </p>
+
+    </div>
+
+{% endfor %}
+
             {% for item in order.items.all %}
 
                 <div class="history-item">
