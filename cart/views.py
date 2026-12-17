@@ -6,6 +6,8 @@ from rest_framework.response import Response
 
 from cart.models import Cart, CartItem
 from cart.serializers import CartSerializer, CartItemSerializer
+from cart.services import CartService
+from products.models import Products
 
 
 class CartViewSet(viewsets.GenericViewSet, mixins.ListModelMixin):
@@ -16,49 +18,84 @@ class CartViewSet(viewsets.GenericViewSet, mixins.ListModelMixin):
     def get_queryset(self):
         return Cart.objects.filter(user=self.request.user)
 
-    @action(detail=False, methods=['post'], url_path='add')
+    @action(detail=False, methods=["post"], url_path="add")
     def add_item(self, request):
         serializer = CartItemSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        product_id = serializer.validated_data['product_id']
-        quantity = serializer.validated_data['quantity']
+        try:
+            item = CartService.add_item(
+                request.user,
+                serializer.validated_data["product_id"],
+                serializer.validated_data["quantity"],
+            )
 
-        cart, created = Cart.objects.get_or_create(user=request.user)
+        except (ValueError, Products.DoesNotExist) as error:
+            return Response(
+                {"error": str(error)},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
 
-        item, created = CartItem.objects.get_or_create(
-            cart=cart,
-            product_id=product_id,
-            defaults={'quantity': quantity}
-
+        return Response(
+            CartItemSerializer(item).data,
+            status=status.HTTP_201_CREATED,
         )
 
-        return Response(CartItemSerializer(item).data, status=status.HTTP_201_CREATED)
-
-
-    @action(detail=True, methods=['delete'], url_path='items')
+    @action(detail=True, methods=["delete"], url_path="items")
     def delete_item(self, request, pk=None):
+        deleted, _ = CartService.remove_item(
+            request.user,
+            pk,
+        )
 
-        try:
-            self.get_object().delete()
-            return Response(status=status.HTTP_204_NO_CONTENT)
-        except Cart.DoesNotExist:
-            return Response(status=status.HTTP_404_NOT_FOUND)
+        if not deleted:
+            return Response(
+                {"error": "Item not found."},
+                status=status.HTTP_404_NOT_FOUND,
+            )
 
+        return Response(
+            status=status.HTTP_204_NO_CONTENT
+        )
 
-    @action(detail=True, methods=['put'], url_path='update')
+    @action(detail=True, methods=["put"], url_path="update")
     def update_quantity(self, request, pk=None):
         serializer = CartItemSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        cart = Cart.objects.get(id=pk, user=request.user)
-        item = cart.items.get(product_id=serializer.validated_data['product_id'])
-        item.quantity = serializer.validated_data['quantity']
-        item.save()
+
+        try:
+            item = CartItem.objects.get(
+                cart_id=pk,
+                cart__user=request.user,
+                product_id=serializer.validated_data["product_id"],
+            )
+
+            item = CartService.update_quantity(
+                request.user,
+                item.id,
+                serializer.validated_data["quantity"],
+            )
+
+        except CartItem.DoesNotExist:
+            return Response(
+                {"error": "Item not found."},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        except ValueError as error:
+            return Response(
+                {"error": str(error)},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
 
         return Response(CartItemSerializer(item).data)
 
-    @action(detail=False, methods=['delete'], url_path='clear')
+    @action(detail=False, methods=["delete"], url_path="clear")
     def clear_cart(self, request):
-        Cart.objects.filter(user=request.user).delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)
+        CartItem.objects.filter(
+            cart__user=request.user
+        ).delete()
 
+        return Response(
+            status=status.HTTP_204_NO_CONTENT
+        )

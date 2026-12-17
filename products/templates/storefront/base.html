@@ -34,7 +34,7 @@
 
                 {% url 'storefront-cart' as cart_url %}
                 {% if cart_url %}
-                    <a href="{{ cart_url }}">Bag</a>
+                    <a href="{{ cart_url }}">Bag ({{ bag_count }})</a>
                 {% endif %}
             </nav>
 
