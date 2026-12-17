@@ -18,6 +18,47 @@
 
     </div>
 
+    {% if stock_summary.low_stock_count %}
+
+    <div class="stock-warning-banner">
+
+        <div>
+
+            <strong>Inventory requires attention</strong>
+
+            <p>
+                {{ stock_summary.low_stock_count }}
+                products need restocking.
+            </p>
+
+        </div>
+
+        <a href="{% url 'stock-alerts' %}"
+           class="button">
+
+            View stock alerts
+
+        </a>
+
+    </div>
+
+{% else %}
+
+    <div class="stock-healthy-banner">
+
+        <strong>All stock levels are healthy.</strong>
+
+        <a href="{% url 'stock-alerts' %}"
+           class="text-link">
+
+            View inventory status
+
+        </a>
+
+    </div>
+
+{% endif %}
+
     <div class="dashboard-stats">
 
         <div class="stat-card">

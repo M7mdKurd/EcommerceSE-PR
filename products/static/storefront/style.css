@@ -1337,3 +1337,84 @@ button {
 .inventory-update input:focus {
     outline: 2px solid var(--accent);
 }
+
+/* Low-stock alerts */
+
+.alert-warning {
+    color: #916300;
+}
+
+.alert-danger {
+    color: #b42318;
+}
+
+.alert-success {
+    color: #218739;
+}
+
+.stock-alert {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stock-alert.critical {
+    background: #ffe8e8;
+    color: #b42318;
+}
+
+.stock-alert.warning {
+    background: #fff3d6;
+    color: #916300;
+}
+
+.stock-warning-banner,
+.stock-healthy-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 28px;
+}
+
+.stock-warning-banner {
+    background: #fff3d6;
+    color: #916300;
+    border: 1px solid #eed9a0;
+}
+
+.stock-warning-banner p {
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.stock-warning-banner .button {
+    background: #916300;
+}
+
+.stock-healthy-banner {
+    background: #e5f5e9;
+    color: #218739;
+}
+
+.healthy-inventory {
+    text-align: center;
+    padding: 45px 20px;
+    background: var(--background);
+    border-radius: 12px;
+}
+
+.healthy-inventory p {
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.stock-inventory-link {
+    display: inline-block;
+    margin-top: 25px;
+}
