@@ -22,15 +22,31 @@ class Order(models.Model):
 
 
 class OrderItem(models.Model):
-    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
-    product = models.ForeignKey(Products, on_delete=models.CASCADE)
+
+    order = models.ForeignKey(
+        Order,
+        on_delete=models.CASCADE,
+        related_name="items",
+    )
+
+    product = models.ForeignKey(
+        Products,
+        on_delete=models.CASCADE,
+    )
+
     quantity = models.IntegerField()
 
+    unit_price = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+    )
 
+    def save(self, *args, **kwargs):
+        if self.unit_price is None:
+            self.unit_price = self.product.price
+
+        super().save(*args, **kwargs)
 
     @property
     def item_total(self):
-        return self.quantity * self.product.price
-
-
-
+        return self.quantity * self.unit_price

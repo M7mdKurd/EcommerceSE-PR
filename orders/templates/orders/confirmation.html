@@ -1,0 +1,59 @@
+{% extends "storefront/base.html" %}
+
+{% block title %}Order Confirmed — 37 Vibes{% endblock %}
+
+{% block content %}
+
+<section class="confirmation-page">
+
+    <div class="confirmation-card">
+
+        <div class="confirmation-icon">
+            &#10003;
+        </div>
+
+        <span class="eyebrow">THANK YOU FOR SHOPPING</span>
+
+        <h1>Order placed.</h1>
+
+        <p>Your order has been received successfully.</p>
+
+        <div class="confirmation-details">
+
+            <div class="summary-row">
+                <span>Order number</span>
+                <strong>#{{ order.id }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Status</span>
+                <strong>{{ order.get_order_status_display }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Payment method</span>
+                <strong>Simulated payment</strong>
+            </div>
+
+            <div class="summary-total">
+                <strong>Order total</strong>
+                <strong>${{ total|floatformat:2 }}</strong>
+            </div>
+
+        </div>
+
+        <a class="button"
+           href="{% url 'storefront-orders' %}">
+            View my orders
+        </a>
+
+        <a class="text-link"
+           href="{% url 'storefront-home' %}">
+            Continue shopping
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

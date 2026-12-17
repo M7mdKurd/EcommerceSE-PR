@@ -1083,3 +1083,116 @@ button {
         padding: 18px;
     }
 }
+
+/* Checkout */
+
+.checkout-panel {
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.checkout-panel h2 {
+    font-size: 25px;
+    margin-bottom: 24px;
+    letter-spacing: -0.8px;
+}
+
+.checkout-panel textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--background);
+    font: inherit;
+    resize: vertical;
+}
+
+.demo-payment-note {
+    background: #e8f0ff;
+    color: #0058b0;
+    padding: 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.checkout-product {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.checkout-product p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.confirmation-page {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    background: var(--background);
+}
+
+.confirmation-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 45px;
+    width: 100%;
+    max-width: 540px;
+    text-align: center;
+}
+
+.confirmation-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #e5f5e9;
+    color: #218739;
+    display: grid;
+    place-items: center;
+    font-size: 36px;
+    margin: 0 auto 25px;
+}
+
+.confirmation-card h1 {
+    font-size: 42px;
+    letter-spacing: -2px;
+    margin: 12px 0;
+}
+
+.confirmation-card > p {
+    color: var(--muted);
+}
+
+.confirmation-details {
+    background: var(--background);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left;
+    margin: 25px 0;
+}
+
+.confirmation-card .button {
+    display: block;
+    width: 100%;
+}
+
+.confirmation-card .text-link {
+    display: block;
+    margin-top: 18px;
+}
+
+@media (max-width: 550px) {
+    .checkout-panel,
+    .confirmation-card {
+        padding: 20px;
+    }
+}

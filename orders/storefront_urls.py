@@ -2,17 +2,33 @@ from django.urls import path
 
 from orders import storefront_views
 from orders import dashboard_views
+from orders import checkout_views
 
 
 urlpatterns = [
+
     path(
         "orders/",
         storefront_views.order_history,
         name="storefront-orders",
     ),
+
     path(
-    "management/dashboard/",
-    dashboard_views.sales_dashboard,
-    name="sales-dashboard",
-),
+        "management/dashboard/",
+        dashboard_views.sales_dashboard,
+        name="sales-dashboard",
+    ),
+
+    path(
+        "checkout/",
+        checkout_views.checkout,
+        name="storefront-checkout",
+    ),
+
+    path(
+        "checkout/confirmation/<int:order_id>/",
+        checkout_views.confirmation,
+        name="storefront-confirmation",
+    ),
+
 ]
