@@ -140,6 +140,28 @@
 
                     </div>
 
+                    <form class="add-to-bag"
+      method="post"
+      action="{% url 'storefront-add-to-bag' product.id %}">
+
+    {% csrf_token %}
+
+    {% if product.stock > 0 %}
+
+        <button class="button" type="submit">
+            Add to Bag
+        </button>
+
+    {% else %}
+
+        <button class="button" type="button" disabled>
+            Out of Stock
+        </button>
+
+    {% endif %}
+
+</form>
+
                 </div>
 
             </article>
