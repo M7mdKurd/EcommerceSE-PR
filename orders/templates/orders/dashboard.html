@@ -1,0 +1,141 @@
+{% extends "storefront/base.html" %}
+
+{% block title %}Sales Dashboard — 37 Vibes{% endblock %}
+
+{% block content %}
+
+<div class="container dashboard-page">
+
+    <div class="bag-heading">
+
+        <span class="eyebrow">37 VIBES MANAGEMENT</span>
+
+        <h1>Sales overview.</h1>
+
+        <p>Monitor your store's performance.</p>
+
+        <p>{{ today|date:"F j, Y" }}</p>
+
+    </div>
+
+    <div class="dashboard-stats">
+
+        <div class="stat-card">
+            <span>Today's revenue</span>
+            <h2>${{ sales.revenue|floatformat:2 }}</h2>
+            <p>Non-cancelled order value</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Today's orders</span>
+            <h2>{{ sales.order_count }}</h2>
+            <p>Non-cancelled orders today</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Items sold</span>
+            <h2>{{ sales.items_sold }}</h2>
+            <p>Total product quantities</p>
+        </div>
+
+    </div>
+
+    <section class="dashboard-panel">
+
+        <h2>Revenue overview</h2>
+
+        <p>Sales performance over the last seven days.</p>
+
+        <div class="sales-chart">
+
+            {% for day in weekly_sales %}
+
+                <div class="chart-column">
+
+                    <span class="chart-value">
+                        ${{ day.revenue|floatformat:2 }}
+                    </span>
+
+                    <div class="chart-track">
+
+                        <div class="chart-bar"
+                             style="height: {{ day.height }}%;">
+                        </div>
+
+                    </div>
+
+                    <span>{{ day.day }}</span>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <section class="dashboard-panel">
+
+        <h2>Recent orders</h2>
+
+        <p>Latest customer purchases.</p>
+
+        {% if recent_orders %}
+
+        <div class="dashboard-table-wrapper">
+
+            <table class="dashboard-table">
+
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for order in recent_orders %}
+
+                    <tr>
+
+                        <td>#{{ order.id }}</td>
+
+                        <td>{{ order.user.username }}</td>
+
+                        <td>{{ order.created_at|date:"M j, Y" }}</td>
+
+                        <td>
+                            <span class="order-status {{ order.order_status }}">
+                                {{ order.get_order_status_display }}
+                            </span>
+                        </td>
+
+                        <td>${{ order.display_total|floatformat:2 }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+            <div class="dashboard-empty">
+                No orders have been placed yet.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}
