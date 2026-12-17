@@ -28,10 +28,28 @@
                 <a href="{% url 'storefront-home' %}#products">Shop</a>
                 <a href="{% url 'storefront-orders' %}">Orders</a>
 
-                {% url 'storefront-login' as login_url %}
-                {% if login_url %}
-                    <a href="{{ login_url }}">Account</a>
-                {% endif %}
+                {% if user.is_authenticated %}
+
+    <span>Hi, {{ user.username }}</span>
+
+    <form method="post"
+          action="{% url 'storefront-logout' %}">
+
+        {% csrf_token %}
+
+        <button type="submit" class="nav-logout">
+            Logout
+        </button>
+
+    </form>
+
+{% else %}
+
+    <a href="{% url 'storefront-login' %}">
+        Sign in
+    </a>
+
+{% endif %}
 
                 {% url 'storefront-cart' as cart_url %}
                 {% if cart_url %}

@@ -1,0 +1,43 @@
+{% extends "storefront/base.html" %}
+
+{% block title %}Create Account — 37 Vibes{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+    <div class="auth-card">
+
+        <span class="eyebrow">JOIN 37 VIBES</span>
+
+        <h1>Create your account.</h1>
+
+        <p>Your next upgrade starts here.</p>
+
+        <form method="post" class="auth-form">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="button">
+                Create account
+            </button>
+
+        </form>
+
+        <div class="auth-bottom">
+
+            Already have an account?
+
+            <a href="{% url 'storefront-login' %}">
+                Sign in
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
