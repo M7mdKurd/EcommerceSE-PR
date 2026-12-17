@@ -1,0 +1,103 @@
+{% extends "storefront/base.html" %}
+
+{% block title %}Your Orders — 37 Vibes{% endblock %}
+
+{% block content %}
+
+<div class="container history-page">
+
+    <div class="bag-heading">
+
+        <span class="eyebrow">YOUR ACCOUNT</span>
+
+        <h1>Your orders.</h1>
+
+        <p>View your purchases and track their progress.</p>
+
+    </div>
+
+    {% for order in orders %}
+
+        <article class="history-card">
+
+            <div class="history-header">
+
+                <div>
+                    <h2>Order #{{ order.id }}</h2>
+                    <p>{{ order.created_at|date:"F j, Y" }}</p>
+                </div>
+
+                <span class="order-status {{ order.order_status }}">
+                    {{ order.get_order_status_display }}
+                </span>
+
+            </div>
+
+            {% for item in order.items.all %}
+
+                <div class="history-item">
+
+                    <div class="history-image">
+
+                        {% if item.product.image %}
+
+                            <img src="{{ item.product.image.url }}"
+                                 alt="{{ item.product.name }}"
+                                 onerror="this.hidden=true">
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="history-details">
+
+                        <h3>{{ item.product.name }}</h3>
+
+                        <p>Quantity: {{ item.quantity }}</p>
+
+                    </div>
+
+                    <strong>
+                        ${{ item.item_total|floatformat:2 }}
+                    </strong>
+
+                </div>
+
+            {% endfor %}
+
+            <div class="history-footer">
+
+                <div>
+                    <span>Delivery address</span>
+                    <p>{{ order.delivery_address }}</p>
+                </div>
+
+                <div class="history-total">
+                    <span>Order total</span>
+                    <h2>${{ order.display_total|floatformat:2 }}</h2>
+                </div>
+
+            </div>
+
+        </article>
+
+    {% empty %}
+
+        <div class="empty-state">
+
+            <h2>No orders yet.</h2>
+
+            <p>Your purchases will appear here once you place an order.</p>
+
+            <a href="{% url 'storefront-home' %}"
+               class="button">
+                Start shopping
+            </a>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

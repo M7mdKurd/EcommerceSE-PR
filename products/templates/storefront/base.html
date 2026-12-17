@@ -26,6 +26,7 @@
             <nav class="nav-links">
                 <a href="{% url 'storefront-home' %}">Home</a>
                 <a href="{% url 'storefront-home' %}#products">Shop</a>
+                <a href="{% url 'storefront-orders' %}">Orders</a>
 
                 {% url 'storefront-login' as login_url %}
                 {% if login_url %}

@@ -1,0 +1,15 @@
+ Ecommerce_Project/settings.py           |   1 [32m+[m
+ Ecommerce_Project/urls.py               |   1 [32m+[m
+ cart/context_processors.py              |  14 [32m+++[m
+ cart/serializers.py                     |  69 [32m++++++[m[31m------[m
+ cart/services.py                        |  79 [32m+++++++++++++[m
+ cart/storefront_urls.py                 |  20 [32m++++[m
+ cart/storefront_views.py                |  72 [32m++++++++++++[m
+ cart/templates/cart/bag.html            | 150 [32m+++++++++++++++++++++++++[m
+ cart/test_services.py                   | 137 [32m+++++++++++++++++++++++[m
+ cart/tests.py                           |  87 [32m++++++++++++++[m
+ cart/views.py                           |  93 [32m++++++++++[m[31m-----[m
+ products/static/storefront/style.css    | 193 [32m++++++++++++++++++++++++++++++++[m
+ products/templates/storefront/base.html |   2 [32m+[m[31m-[m
+ products/templates/storefront/home.html |  22 [32m++++[m
+ 14 files changed, 877 insertions(+), 63 deletions(-)
