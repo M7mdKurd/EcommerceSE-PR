@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}37 Vibes Store{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'storefront/style.css' %}">
+</head>
+
+<body>
+
+    <div class="announcement">
+        37 Vibes — Technology for everyday life.
+    </div>
+
+    <header class="header">
+        <div class="container navigation">
+
+            <a class="logo" href="{% url 'storefront-home' %}">
+                37<span>VIBES</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="{% url 'storefront-home' %}">Home</a>
+                <a href="{% url 'storefront-home' %}#products">Shop</a>
+
+                {% url 'storefront-login' as login_url %}
+                {% if login_url %}
+                    <a href="{{ login_url }}">Account</a>
+                {% endif %}
+
+                {% url 'storefront-cart' as cart_url %}
+                {% if cart_url %}
+                    <a href="{{ cart_url }}">Bag</a>
+                {% endif %}
+            </nav>
+
+            <form class="search-bar"
+                  action="{% url 'storefront-home' %}"
+                  method="get">
+
+                <input type="search"
+                       name="q"
+                       value="{{ query|default:'' }}"
+                       placeholder="Search products"
+                       aria-label="Search products">
+
+                <button type="submit" aria-label="Search">
+                    <svg width="19" height="19"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m16 16 5 5"/>
+                    </svg>
+                </button>
+
+            </form>
+
+        </div>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div>
+                <a class="logo" href="{% url 'storefront-home' %}">
+                    37<span>VIBES</span>
+                </a>
+                <p>Technology. Simplified.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="{% url 'storefront-home' %}">Home</a>
+                <a href="{% url 'storefront-home' %}#products">Shop</a>
+            </div>
+
+            <p>© {% now "Y" %} 37 Vibes. All rights reserved.</p>
+
+        </div>
+    </footer>
+
+</body>
+</html>
