@@ -691,3 +691,146 @@ button {
         font-size: 15px;
     }
 }
+
+/* Customer order history */
+
+.history-page {
+    min-height: 70vh;
+    padding: 60px 0 90px;
+    max-width: 1000px;
+}
+
+.history-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: var(--background);
+    padding: 22px 28px;
+}
+
+.history-header h2 {
+    font-size: 21px;
+    letter-spacing: -0.5px;
+}
+
+.history-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.order-status {
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.order-status.pending {
+    background: #fff3d6;
+    color: #916300;
+}
+
+.order-status.confirmed,
+.order-status.processing {
+    background: #e8f0ff;
+    color: #0058b0;
+}
+
+.order-status.shipping,
+.order-status.shipped {
+    background: #eee8ff;
+    color: #6842bc;
+}
+
+.order-status.delivered {
+    background: #e5f5e9;
+    color: #218739;
+}
+
+.order-status.cancelled {
+    background: #ffe8e8;
+    color: #b42318;
+}
+
+.history-item {
+    display: grid;
+    grid-template-columns: 95px 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 28px;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-image {
+    background: var(--background);
+    border-radius: 10px;
+    aspect-ratio: 1;
+}
+
+.history-image img {
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+    object-fit: contain;
+}
+
+.history-details h3 {
+    font-size: 17px;
+}
+
+.history-details p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.history-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 28px;
+}
+
+.history-footer span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.history-footer p {
+    font-size: 14px;
+}
+
+.history-total {
+    text-align: right;
+}
+
+.history-total h2 {
+    font-size: 23px;
+}
+
+@media (max-width: 600px) {
+    .history-item {
+        grid-template-columns: 65px 1fr;
+        padding: 15px;
+    }
+
+    .history-item strong {
+        grid-column: 2;
+    }
+
+    .history-header,
+    .history-footer {
+        padding: 18px;
+    }
+
+    .history-details h3 {
+        font-size: 14px;
+    }
+}
