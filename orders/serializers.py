@@ -64,7 +64,16 @@ class OrderSerializer(serializers.ModelSerializer):
         return sum(order_items.item_total for order_items in order_items)
 
 
+class CheckoutSerializer(serializers.Serializer):
 
+    delivery_address = serializers.CharField(
+        max_length=1000
+    )
+
+    payment_code = serializers.CharField(
+        max_length=50,
+        write_only=True,
+    )
 
 
 
